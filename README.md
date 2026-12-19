@@ -35,5 +35,5 @@ Python, Excel / Power BI, SQL
 
 ## 👤 Müəllif
 Universitet:Bakı Biznes Universiteti  Fənn:Verilənlərin strukturu və alqoritmlər  
-MüəllimRamin Kazımov  
+Müəllim:Ramin Kazımov  
 Tələbə:Rüfət İskəndərov
