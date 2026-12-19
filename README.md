@@ -34,4 +34,6 @@ Data Analytics layihəsi: 3 filiallı restoran şəbəkəsinin satış, kanal, m
 Python, Excel / Power BI, SQL
 
 ## 👤 Müəllif
-Ad Soyad · Universitet · Müəllim
+Universitet:Bakı Biznes Universiteti  Fənn:Verilənlərin strukturu və alqoritmlər  
+MüəllimRamin Kazımov  
+Tələbə:Rüfət İskəndərov
