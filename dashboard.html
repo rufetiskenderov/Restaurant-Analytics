@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Restoran şəbəkəsi satış analizi</title>
+<meta name="claude:search" content="Bakıda 3 filiallı restoran şəbəkəsinin 2024-2026 satış dashboard-u. İl seçib gəlir, sifariş, orta çek, kanallar, filiallar, menyu və saatlar üzrə qrafiklərə baxmaq olur. Simulyasiya datası, Power BI tipli analitika paneli.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f4f6f7;--card:#fff;--ink:#14232b;--mut:#5d6d75;--line:#dfe5e8;--red:#a3243b;--gold:#e0a526;--teal:#1f6f78;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1f;--card:#17262d;--ink:#eaf0f2;--mut:#9fb1b9;--line:#2a3d46;--red:#e0566e;--gold:#f0bb48;--teal:#4fb3bd}}
+:root[data-theme="dark"]{--bg:#0f1a1f;--card:#17262d;--ink:#eaf0f2;--mut:#9fb1b9;--line:#2a3d46;--red:#e0566e;--gold:#f0bb48;--teal:#4fb3bd}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+header{padding:20px 16px 8px}h1{font-size:20px;margin:0 0 4px}header p{margin:0;color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:8px;padding:12px 16px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.tabs button{flex:1;padding:9px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:600 13px Sora,system-ui,sans-serif}
+.tabs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+main{padding:0 16px 28px;max-width:960px;margin:auto}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.k b{display:block;font-size:20px}.k span{font-size:12px;color:var(--mut)}
+.k:first-child{grid-column:span 2;border-left:4px solid var(--red)}.k:first-child b{font-size:26px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+h2{font-size:14px;margin:0 0 10px}.box{position:relative;height:240px}.box.tall{height:300px}
+.grid{display:grid;gap:0 12px}@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(3,1fr)}.k:first-child{grid-column:span 3}}
+.ins li{margin-bottom:6px;font-size:13px}footer{font-size:11px;color:var(--mut);padding:0 16px 24px;text-align:center}
+</style></head><body>
+<header><h1>Restoran şəbəkəsi satış analizi</h1><p>Bakı, 3 filial · simulyasiya datası</p></header>
+<div class="tabs" id="tabs"></div>
+<main>
+<div class="kpis" id="kpis"></div>
+<section><h2>Aylıq gəlir (AZN)</h2><div class="box"><canvas id="c1"></canvas></div></section>
+<div class="grid">
+<section><h2>Kanallar üzrə gəlir</h2><div class="box"><canvas id="c2"></canvas></div></section>
+<section><h2>Filiallar üzrə gəlir</h2><div class="box"><canvas id="c3"></canvas></div></section>
+<section><h2>Menyu kateqoriyaları</h2><div class="box"><canvas id="c4"></canvas></div></section>
+<section><h2>Saatlar üzrə gəlir</h2><div class="box"><canvas id="c6"></canvas></div></section>
+</div>
+<section><h2>Ən çox gəlir gətirən 8 məhsul</h2><div class="box tall"><canvas id="c5"></canvas></div></section>
+<section><h2>Əsas nəticələr</h2><ul class="ins" id="ins"></ul></section>
+</main>
+<footer>Məlumatlar akademik məqsədlə simulyasiya olunub. Gəlir yalnız tamamlanmış sifarişlərdir.</footer>
+<script>
+const D={"all": {"rev": 3191716, "orders": 96467, "aov": 33.1, "cancel": 3.9, "rating": 4.14, "comm": 268840, "months": [200392, 182307, 294726, 241262, 260671, 282598, 340770, 347322, 246069, 252596, 238203, 304800], "ch": [["Zalda (Dine-in)", "Wolt", "Bolt Food", "Özünü götür (Takeaway)", "Öz çatdırılma"], [1677190, 625991, 374252, 258767, 255515]], "br": [["Dənizkənarı filial", "28 Mall filialı", "Nizami filialı"], [1119334, 1110088, 962294]], "cat": [["Əsas yeməklər", "Fast food", "Desertlər", "Salatlar", "İçkilər", "Şorbalar"], [1485250, 463743, 352874, 330887, 315106, 276870]], "top": [["Şeşlik", "Plov", "Lülə kabab", "Pitsa Margarita", "Dolma", "Burger", "Küftə-bozbaş", "Sezar salatı"], [416636, 296704, 261800, 241683, 223584, 222060, 203456, 200519]], "hr": [[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], [125539, 155520, 156134, 0, 478755, 544084, 258671, 127913, 0, 0, 315496, 449233, 319179, 162838, 98353]]}, "2024": {"rev": 974345, "orders": 29455, "aov": 33.1, "cancel": 3.9, "rating": 4.14, "comm": 82886, "months": [46297, 43255, 94088, 78313, 79598, 89638, 106144, 106291, 77567, 80301, 74162, 98692], "ch": [["Zalda (Dine-in)", "Wolt", "Bolt Food", "Öz çatdırılma", "Özünü götür (Takeaway)"], [509762, 192213, 116266, 78287, 77817]], "br": [["Dənizkənarı filial", "28 Mall filialı", "Nizami filialı"], [352504, 316832, 305008]], "cat": [["Əsas yeməklər", "Fast food", "Desertlər", "Salatlar", "İçkilər", "Şorbalar"], [451990, 142961, 108940, 100377, 96229, 83709]], "top": [["Şeşlik", "Plov", "Lülə kabab", "Pitsa Margarita", "Burger", "Dolma", "Küftə-bozbaş", "Sezar salatı"], [125202, 90400, 80794, 74321, 68640, 68184, 62601, 60610]], "hr": [[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], [39484, 49161, 48508, 0, 145541, 165726, 78236, 40363, 0, 0, 95590, 136290, 97460, 47793, 30193]]}, "2025": {"rev": 1086748, "orders": 32676, "aov": 33.3, "cancel": 4.0, "rating": 4.14, "comm": 91256, "months": [76099, 69981, 97922, 79506, 87887, 97950, 113046, 117615, 82512, 81807, 79109, 103313], "ch": [["Zalda (Dine-in)", "Wolt", "Bolt Food", "Özünü götür (Takeaway)", "Öz çatdırılma"], [570170, 212766, 126727, 90425, 86659]], "br": [["28 Mall filialı", "Dənizkənarı filial", "Nizami filialı"], [388518, 375745, 322485]], "cat": [["Əsas yeməklər", "Fast food", "Desertlər", "Salatlar", "İçkilər", "Şorbalar"], [506954, 157004, 119995, 113235, 106620, 94221]], "top": [["Şeşlik", "Plov", "Lülə kabab", "Pitsa Margarita", "Dolma", "Burger", "Sezar salatı", "Küftə-bozbaş"], [142802, 100816, 88802, 82472, 77100, 74532, 69366, 69102]], "hr": [[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], [44142, 50908, 52047, 0, 163076, 186302, 88639, 43321, 0, 0, 109508, 152699, 106904, 54440, 34760]]}, "2026": {"rev": 1130623, "orders": 34336, "aov": 32.9, "cancel": 3.9, "rating": 4.14, "comm": 94698, "months": [77996, 69070, 102716, 83443, 93186, 95009, 121581, 123416, 85991, 90488, 84933, 102795], "ch": [["Zalda (Dine-in)", "Wolt", "Bolt Food", "Öz çatdırılma", "Özünü götür (Takeaway)"], [597258, 221011, 131259, 90570, 90525]], "br": [["28 Mall filialı", "Dənizkənarı filial", "Nizami filialı"], [404738, 391085, 334800]], "cat": [["Əsas yeməklər", "Fast food", "Desertlər", "Salatlar", "İçkilər", "Şorbalar"], [526306, 163778, 123939, 117275, 112256, 98940]], "top": [["Şeşlik", "Plov", "Lülə kabab", "Pitsa Margarita", "Burger", "Dolma", "Küftə-bozbaş", "Sezar salatı"], [148632, 105488, 92204, 84890, 78888, 78300, 71753, 70543]], "hr": [[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], [41913, 55451, 55579, 0, 170138, 192056, 91796, 44229, 0, 0, 110399, 160244, 114815, 60605, 33399]]}};
+const MN=["Yan","Fev","Mar","Apr","May","İyn","İyl","Avq","Sen","Okt","Noy","Dek"];
+const P=["#1f6f78","#e0a526","#a3243b","#7a9e7e","#8d6a9f","#5b8fb9"];
+const fmt=n=>n.toLocaleString("az-AZ").replace(/\u00a0/g," ");
+let ch={},cur="all";
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#888";
+function mk(id,type,labels,data,opt={}){
+  if(ch[id])ch[id].destroy();
+  const col=type==="doughnut"?P:(opt.color||P[0]);
+  ch[id]=new Chart(document.getElementById(id),{type,data:{labels,datasets:[{data,backgroundColor:col,borderColor:type==="line"?col:undefined,fill:type==="line",tension:.3,borderWidth:type==="line"?2:0,pointRadius:type==="line"?2:0}]},
+  options:{maintainAspectRatio:false,indexAxis:opt.h?"y":"x",plugins:{legend:{display:type==="doughnut",position:"bottom",labels:{color:css("--ink"),boxWidth:10,font:{size:11}}}},
+  scales:type==="doughnut"?{}:{x:{ticks:{color:css("--mut"),font:{size:10}},grid:{display:false}},y:{ticks:{color:css("--mut"),font:{size:10}},grid:{color:css("--line")}}}}});
+}
+function draw(k){
+  cur=k;const d=D[k];
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+  document.getElementById("kpis").innerHTML=[["Ümumi gəlir",fmt(d.rev)+" AZN"],["Sifariş sayı",fmt(d.orders)],["Orta çek",d.aov+" AZN"],["Ləğv faizi",d.cancel+"%"],["Orta reytinq",d.rating+" / 5"],["Platforma komissiyası",fmt(d.comm)+" AZN"]]
+   .map(x=>`<div class="k"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+  Chart.defaults.font.family="Sora,system-ui,sans-serif";
+  mk("c1","line",MN,d.months,{color:css("--red")});
+  mk("c2","doughnut",d.ch[0],d.ch[1]);
+  mk("c3","bar",d.br[0],d.br[1],{color:css("--gold")});
+  mk("c4","bar",d.cat[0],d.cat[1],{color:css("--teal")});
+  mk("c5","bar",d.top[0],d.top[1],{h:1,color:css("--red")});
+  mk("c6","bar",d.hr[0].map(h=>h+":00"),d.hr[1],{color:css("--gold")});
+  const mi=d.months.indexOf(Math.max(...d.months)),sh=v=>Math.round(v/d.rev*100);
+  document.getElementById("ins").innerHTML=[
+   `Ən yüksək gəlir ${MN[mi]} ayında olub (${fmt(d.months[mi])} AZN).`,
+   `Ən güclü kanal ${d.ch[0][0]}: gəlirin ${sh(d.ch[1][0])}%-i.`,
+   `Ən çox gəlir gətirən filial: ${d.br[0][0]} (${sh(d.br[1][0])}%).`,
+   `Ən çox gəlir verən məhsul: ${d.top[0][0]}.`,
+   `Komissiya gəlirin ${sh(d.comm)}%-ni təşkil edir, bu da çatdırılma platformalarının xərcidir.`
+  ].map(t=>`<li>${t}</li>`).join("");
+}
+document.getElementById("tabs").innerHTML=[["all","Hamısı"],["2024","2024"],["2025","2025"],["2026","2026"]].map(x=>`<button data-k="${x[0]}">${x[1]}</button>`).join("");
+document.getElementById("tabs").onclick=e=>{if(e.target.dataset.k)draw(e.target.dataset.k)};
+draw("all");
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>draw(cur));
+</script></body></html>

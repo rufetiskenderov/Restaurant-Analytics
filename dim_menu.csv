@@ -1,0 +1,20 @@
+﻿item_id,item_name,category,unit_price,unit_cost
+1,Qutab,Əsas yeməklər,4.5,1.6
+2,Plov,Əsas yeməklər,16.0,6.5
+3,Dolma,Əsas yeməklər,12.0,4.8
+4,Küftə-bozbaş,Əsas yeməklər,11.0,4.2
+5,Şeşlik,Əsas yeməklər,22.0,10.0
+6,Lülə kabab,Əsas yeməklər,14.0,6.0
+7,Düşbərə,Şorbalar,9.0,3.2
+8,Mərcimək şorbası,Şorbalar,6.0,1.8
+9,Çoban salatı,Salatlar,7.0,2.0
+10,Sezar salatı,Salatlar,11.0,4.0
+11,Pitsa Margarita,Fast food,13.0,4.5
+12,Burger,Fast food,12.0,5.0
+13,Paxlava,Desertlər,6.0,2.0
+14,Şəkərbura,Desertlər,5.0,1.5
+15,Çizkeyk,Desertlər,8.0,3.0
+16,Azərbaycan çayı,İçkilər,3.0,0.4
+17,Qəhvə (Latte),İçkilər,5.5,1.2
+18,Limonad,İçkilər,5.0,1.1
+19,Ayran,İçkilər,3.5,1.0
